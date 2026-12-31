@@ -45,6 +45,10 @@ class AssessmentListCreateView(APIView):
         # Fetch external weather and calculate factors before writing database records.
         result = build_assessment(property_data)
 
+        # Keep property creation and assessment creation in one database
+        # transaction: if either write fails, Django rolls both back.
+        # Django transaction documentation:
+        # https://docs.djangoproject.com/en/5.2/topics/db/transactions/
         with transaction.atomic():
             property_record = Property.objects.create(**property_data)
             assessment = Assessment.objects.create(
