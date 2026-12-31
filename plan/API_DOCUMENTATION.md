@@ -430,6 +430,17 @@ Returns an array of the 50 most recent assessment records, newest first. Each it
 
 Returns one saved assessment using the same response structure as the create endpoint. Returns `404 Not Found` when the ID does not exist.
 
+### Historical flood-event evidence management
+
+Flood-event records are currently maintained through Django admin rather than a public API endpoint. An administrator records each documented event with:
+- Event title and date.
+- Latitude and longitude of the reported location.
+- Severity classification.
+- Source organisation/name and source URL where available.
+- A verification flag.
+
+Only records marked **verified** are included in an assessment's nearby flood evidence. Add records only when a traceable source supports the event. The assessment service searches a 5 km radius and returns the closest ten verified events with their distance and provenance. Do not treat an empty result as evidence that the area has never flooded.
+
 ## 3. API documentation and schema endpoints
 
 These endpoints are provided by drf-spectacular.
