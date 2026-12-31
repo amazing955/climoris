@@ -1,0 +1,23 @@
+sequenceDiagram
+    actor Analyst
+    participant React as React Frontend
+    participant API as Django API
+    participant Weather as Weather Service
+    participant Cache as Weather Cache / Database
+    participant OpenMeteo as Open-Meteo
+
+    Analyst->>React: Select property on map
+    React->>API: POST coordinates for assessment
+    API->>Weather: Get forecast for latitude/longitude
+    Weather->>Cache: Check recent cached forecast
+    alt Fresh cached forecast exists
+        Cache-->>Weather: Return cached forecast
+    else Cache miss or stale
+        Weather->>OpenMeteo: Request forecast variables
+        OpenMeteo-->>Weather: Forecast JSON and timestamps
+        Weather->>Cache: Save provider response and metadata
+    end
+    Weather-->>API: Rainfall, probability, valid times, status
+    API->>API: Combine weather context with vulnerability features
+    API-->>React: Assessment and weather context
+    React-->>Analyst: Display result and uncertainty

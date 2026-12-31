@@ -1,0 +1,16 @@
+flowchart TD
+    A[Storm or flood event occurs] --> B[Weather monitoring and/or claim reported]
+    B --> C{Claim evidence submitted?}
+    C -- Yes --> D[Create claim case]
+    C -- No --> E[Evaluate configured weather/risk alert rules]
+    D --> F[Authorised field assessor or customer submits property evidence]
+    F --> G[Store photos, timestamps, inspection notes and consent metadata]
+    G --> H[Link evidence to property, event and weather context]
+    H --> I[Claims officer reviews evidence]
+    I --> J[Record human decision and audit trail]
+    E --> K{Alert threshold met?}
+    K -- No --> L[Continue monitoring]
+    K -- Yes --> M[Create alert and notify authorised recipients]
+    M --> N[Record delivery, acknowledgement and status]
+    J --> O[Close or update case]
+    N --> L

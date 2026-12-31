@@ -1,0 +1,12 @@
+flowchart TD
+    A[Identify source dataset] --> B[Record provider, licence, date and resolution]
+    B --> C[Download or call provider]
+    C --> D[Validate file / API response]
+    D --> E{Valid and usable?}
+    E -- No --> F[Log issue and exclude from assessment]
+    E -- Yes --> G[Convert to common coordinate reference system]
+    G --> H[Clean geometry and remove duplicates]
+    H --> I[Store raw source and metadata]
+    I --> J[Derive location-level features]
+    J --> K[Store feature snapshot and dataset version]
+    K --> L[Make features available to assessment engine]

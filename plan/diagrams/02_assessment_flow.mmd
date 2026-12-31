@@ -1,0 +1,21 @@
+flowchart TD
+    A([Start]) --> B[User opens Climoris map]
+    B --> C[Select map point or enter coordinates]
+    C --> D{Inside Kampala study boundary?}
+    D -- No --> E[Show location validation message]
+    E --> C
+    D -- Yes --> F[Create or identify PropertyLocation]
+    F --> G[Retrieve available elevation and proximity features]
+    G --> H[Retrieve historical flood incident context]
+    H --> I[Request or load cached weather forecast]
+    I --> J{Weather provider available?}
+    J -- No --> K[Mark weather data unavailable]
+    J -- Yes --> L[Store forecast values and valid times]
+    K --> M[Calculate property vulnerability baseline]
+    L --> M
+    M --> N[Calculate separate weather-adjusted indicator if data permits]
+    N --> O[Generate explanations and data-quality notes]
+    O --> P[Map risk band to illustrative premium band]
+    P --> Q[Save assessment and feature snapshot]
+    Q --> R[Display result, factors, forecast and limitations]
+    R --> S([End])

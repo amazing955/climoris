@@ -1,0 +1,293 @@
+erDiagram
+    ORGANISATION ||--o{ MEMBERSHIP : has
+    USER ||--o{ MEMBERSHIP : joins
+    ROLE ||--o{ MEMBERSHIP : assigns
+    USER ||--o{ AUDIT_LOG : performs
+
+    PROPERTY ||--|| PROPERTY_LOCATION : located_at
+    PROPERTY ||--o{ PROPERTY_ATTRIBUTE : has
+    ADMINISTRATIVE_AREA ||--o{ PROPERTY_LOCATION : contains
+    PROPERTY_LOCATION ||--o{ FLOOD_ASSESSMENT : assessed_at
+    PROPERTY_LOCATION ||--o{ ENVIRONMENTAL_FEATURE_SNAPSHOT : has
+    PROPERTY_LOCATION ||--o{ WEATHER_SNAPSHOT : receives
+
+    FLOOD_EVENT ||--o{ FLOOD_INCIDENT : contains
+    FLOOD_INCIDENT ||--o{ FLOOD_EVIDENCE : supported_by
+    SPATIAL_DATASET ||--o{ DATASET_VERSION : versions
+    DATASET_VERSION ||--o{ ENVIRONMENTAL_FEATURE_SNAPSHOT : derives
+
+    RISK_MODEL ||--o{ MODEL_VERSION : versions
+    MODEL_VERSION ||--o{ FLOOD_ASSESSMENT : used_for
+    FLOOD_ASSESSMENT ||--|{ ASSESSMENT_FACTOR : explains
+    FLOOD_ASSESSMENT }o--o{ FLOOD_EVIDENCE : references
+    WEATHER_SNAPSHOT ||--o{ FLOOD_ASSESSMENT : informs
+
+    ORGANISATION ||--o{ PORTFOLIO : owns
+    PORTFOLIO ||--o{ PROPERTY : groups
+    INSURANCE_PRODUCT ||--o{ RATING_CONFIGURATION : configures
+    RATING_CONFIGURATION ||--o{ PREMIUM_BAND : defines
+    FLOOD_ASSESSMENT ||--o{ UNDERWRITING_REVIEW : supports
+    INSURANCE_PRODUCT ||--o{ UNDERWRITING_REVIEW : reviewed_under
+    USER ||--o{ UNDERWRITING_REVIEW : reviews
+
+    PROPERTY ||--o{ CLAIM_CASE : has
+    CLAIM_CASE ||--o{ PROPERTY_INSPECTION : includes
+    PROPERTY_INSPECTION ||--o{ PROPERTY_PHOTO : captures
+    CLAIM_CASE ||--o{ DAMAGE_OBSERVATION : records
+    CLAIM_CASE ||--o{ CLAIM_REVIEW : reviewed_by
+    USER ||--o{ CLAIM_REVIEW : performs
+
+    ALERT_RULE ||--o{ ALERT : generates
+    ALERT ||--o{ NOTIFICATION : sends
+    EVENT_TRIGGER ||--o{ TRIGGER_EVALUATION : evaluates
+    PROPERTY_LOCATION ||--o{ TRIGGER_EVALUATION : applies_to
+
+    ORGANISATION {
+      bigint id PK
+      string name
+      string status
+      datetime created_at
+    }
+    USER {
+      bigint id PK
+      string email
+      string password_hash
+      string status
+      datetime created_at
+    }
+    ROLE {
+      bigint id PK
+      string name
+      string description
+    }
+    MEMBERSHIP {
+      bigint id PK
+      bigint organisation_id FK
+      bigint user_id FK
+      bigint role_id FK
+      string status
+    }
+    AUDIT_LOG {
+      bigint id PK
+      bigint user_id FK
+      string action
+      string object_type
+      bigint object_id
+      datetime created_at
+    }
+    PROPERTY {
+      bigint id PK
+      bigint portfolio_id FK
+      string reference
+      string property_type
+      string status
+    }
+    PROPERTY_LOCATION {
+      bigint id PK
+      bigint property_id FK
+      bigint administrative_area_id FK
+      geography point
+      decimal latitude
+      decimal longitude
+    }
+    PROPERTY_ATTRIBUTE {
+      bigint id PK
+      bigint property_id FK
+      string attribute_name
+      string attribute_value
+    }
+    ADMINISTRATIVE_AREA {
+      bigint id PK
+      string name
+      string area_type
+      geography boundary
+    }
+    FLOOD_EVENT {
+      bigint id PK
+      string title
+      datetime event_start
+      datetime event_end
+      string event_type
+    }
+    FLOOD_INCIDENT {
+      bigint id PK
+      bigint flood_event_id FK
+      geography location
+      string location_confidence
+      string source_reference
+      text description
+    }
+    FLOOD_EVIDENCE {
+      bigint id PK
+      bigint flood_incident_id FK
+      string evidence_type
+      string source_url
+      datetime recorded_at
+    }
+    SPATIAL_DATASET {
+      bigint id PK
+      string name
+      string provider
+      string licence
+    }
+    DATASET_VERSION {
+      bigint id PK
+      bigint spatial_dataset_id FK
+      string version
+      datetime retrieved_at
+      string resolution
+    }
+    ENVIRONMENTAL_FEATURE_SNAPSHOT {
+      bigint id PK
+      bigint property_location_id FK
+      bigint dataset_version_id FK
+      decimal elevation_m
+      decimal distance_to_water_m
+      decimal distance_to_wetland_m
+      datetime captured_at
+    }
+    WEATHER_SNAPSHOT {
+      bigint id PK
+      bigint property_location_id FK
+      string provider
+      datetime retrieved_at
+      datetime valid_from
+      datetime valid_to
+      decimal precipitation_mm
+      decimal precipitation_probability
+      decimal soil_moisture
+    }
+    RISK_MODEL {
+      bigint id PK
+      string name
+      string purpose
+    }
+    MODEL_VERSION {
+      bigint id PK
+      bigint risk_model_id FK
+      string version
+      string status
+      datetime released_at
+    }
+    FLOOD_ASSESSMENT {
+      bigint id PK
+      bigint property_location_id FK
+      bigint model_version_id FK
+      decimal vulnerability_score
+      string vulnerability_band
+      decimal weather_adjusted_score
+      string weather_risk_band
+      decimal calibrated_probability
+      string confidence_level
+      datetime assessed_at
+    }
+    ASSESSMENT_FACTOR {
+      bigint id PK
+      bigint assessment_id FK
+      string factor_name
+      decimal factor_value
+      decimal contribution
+      text explanation
+    }
+    PORTFOLIO {
+      bigint id PK
+      bigint organisation_id FK
+      string name
+      string description
+    }
+    INSURANCE_PRODUCT {
+      bigint id PK
+      string name
+      string coverage_type
+      string status
+    }
+    RATING_CONFIGURATION {
+      bigint id PK
+      bigint insurance_product_id FK
+      string version
+      string assumptions
+    }
+    PREMIUM_BAND {
+      bigint id PK
+      bigint rating_configuration_id FK
+      string risk_band
+      decimal minimum_amount
+      decimal maximum_amount
+      string currency
+    }
+    UNDERWRITING_REVIEW {
+      bigint id PK
+      bigint assessment_id FK
+      bigint insurance_product_id FK
+      bigint user_id FK
+      string review_status
+      text decision_notes
+    }
+    CLAIM_CASE {
+      bigint id PK
+      bigint property_id FK
+      string claim_reference
+      datetime reported_at
+      string status
+    }
+    PROPERTY_INSPECTION {
+      bigint id PK
+      bigint claim_case_id FK
+      bigint user_id FK
+      datetime inspected_at
+      geography inspection_location
+      text notes
+    }
+    PROPERTY_PHOTO {
+      bigint id PK
+      bigint inspection_id FK
+      string storage_reference
+      datetime captured_at
+    }
+    DAMAGE_OBSERVATION {
+      bigint id PK
+      bigint claim_case_id FK
+      string damage_type
+      text description
+      string confidence
+    }
+    CLAIM_REVIEW {
+      bigint id PK
+      bigint claim_case_id FK
+      bigint user_id FK
+      string review_status
+      text notes
+    }
+    ALERT_RULE {
+      bigint id PK
+      string name
+      string condition
+      boolean enabled
+    }
+    ALERT {
+      bigint id PK
+      bigint alert_rule_id FK
+      string severity
+      datetime triggered_at
+      string status
+    }
+    NOTIFICATION {
+      bigint id PK
+      bigint alert_id FK
+      string channel
+      string delivery_status
+      datetime sent_at
+    }
+    EVENT_TRIGGER {
+      bigint id PK
+      string name
+      string trigger_definition
+      string data_source
+    }
+    TRIGGER_EVALUATION {
+      bigint id PK
+      bigint event_trigger_id FK
+      bigint property_location_id FK
+      string result
+      datetime evaluated_at
+    }

@@ -1,0 +1,37 @@
+flowchart TB
+    USERS[Insurers, Underwriters, Analysts, Claims Officers, Field Assessors]
+    OWNER[Authorised Property Users]
+    WEB[React Web Application]
+    API[Django REST API and Business Services]
+
+    USERS --> WEB
+    OWNER --> WEB
+    WEB --> API
+
+    API --> IAM[Identity, Organisations and Access Control]
+    API --> PROPERTY[Property and Geospatial Management]
+    API --> RISK[Explainable Flood Risk Engine]
+    API --> INS[Insurance and Underwriting Workflows]
+    API --> CLAIMS[Property Evidence and Claims Support]
+    API --> REPORTS[Dashboards and Reporting]
+    API --> ALERTS[Alerts and Event Monitoring]
+    API --> ADMIN[Administration and Audit]
+
+    PROPERTY --> GEO[Geospatial Data Services]
+    GEO --> GIS[(PostgreSQL + PostGIS)]
+    GEO --> SOURCES[DEM, Waterways, Wetlands, Boundaries]
+    RISK --> GIS
+    RISK --> MODELS[Versioned Scoring Rules and ML Models]
+    RISK --> WEATHER[Weather Intelligence Service]
+    WEATHER --> METEO[Open-Meteo and Other Approved Providers]
+    WEATHER --> GIS
+    CLAIMS --> FILES[Protected Evidence and File Storage]
+    INS --> GIS
+    REPORTS --> GIS
+    ALERTS --> WEATHER
+    ALERTS --> NOTIFY[Notification Providers]
+    ADMIN --> AUDIT[(Audit Records)]
+    API --> WORKERS[Background Jobs and Scheduled Ingestion]
+    WORKERS --> GEO
+    WORKERS --> WEATHER
+    WORKERS --> ALERTS
