@@ -257,3 +257,76 @@ h1 span { color: #168b72; }
   .factor-list { grid-template-columns: 1fr; }
   .page-footer { gap: 8px; flex-direction: column; }
 }
+
+/* Insurer property intake form and evidence-led assessment results. */
+.property-form { display: flex; flex-direction: column; gap: 10px; }
+.form-section-title { color: #168b72; font-size: 8px; font-weight: 800; letter-spacing: 1px; padding-top: 8px; border-top: 1px solid #edf1ef; }
+.form-field { display: flex; flex-direction: column; gap: 5px; color: #637879; font-size: 9px; font-weight: 600; }
+.form-field input, .form-field select, .form-field textarea {
+  width: 100%; min-width: 0; border: 1px solid #e2ebe6; border-radius: 6px;
+  padding: 9px 10px; color: #29434a; background: #fff; outline: none; font-size: 10px;
+}
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+  border-color: #74bda8; box-shadow: 0 0 0 3px #eaf7f1;
+}
+.form-field textarea { resize: vertical; }
+.form-two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.form-checkbox { display: flex; align-items: center; gap: 8px; color: #607777; font-size: 10px; }
+.form-checkbox input { accent-color: #168b72; width: 14px; height: 14px; }
+.assessment-submit {
+  min-height: 42px; width: 100%; border: 0; border-radius: 7px; padding: 0 13px;
+  background: #168b72; color: white; display: flex; align-items: center; justify-content: center;
+  gap: 8px; font-size: 10px; font-weight: 700; margin-top: 5px;
+}
+.assessment-submit:hover { background: #08735e; }
+.assessment-submit:disabled { opacity: .65; cursor: wait; }
+.form-footnote { color: #93a3a0; font-size: 8px; line-height: 1.5; margin: 0; }
+.assessment-result-section { margin-top: 25px; }
+.result-card { background: #fff; border: 1px solid #e9efec; border-radius: 10px; padding: 20px; }
+.result-summary { display: flex; align-items: center; gap: 18px; padding-bottom: 18px; border-bottom: 1px solid #edf1ef; }
+.result-summary-copy { flex: 1; min-width: 0; }
+.result-summary-copy h3 { color: #1e3b40; font: 700 16px Manrope, sans-serif; margin: 8px 0 4px; }
+.result-summary-copy p { color: #879895; font-size: 10px; margin: 0 0 7px; }
+.result-method { color: #9ba9a7; font-size: 8px; }
+.completeness { margin-left: auto; text-align: right; }
+.completeness strong, .completeness small { display: block; }
+.completeness strong { color: #168b72; font: 800 21px Manrope, sans-serif; }
+.completeness small { color: #93a29f; font-size: 8px; }
+.result-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 18px 0; border-bottom: 1px solid #edf1ef; }
+.result-columns h3 { display: flex; align-items: center; gap: 7px; color: #38575a; font: 700 11px Manrope, sans-serif; margin: 0 0 13px; }
+.result-columns h3 svg { color: #168b72; }
+.result-factor { padding: 10px 0; border-bottom: 1px solid #f0f3f1; }
+.result-factor-top { display: flex; justify-content: space-between; gap: 10px; }
+.result-factor-top strong { color: #50696b; font-size: 9px; }
+.factor-meter { height: 5px; background: #edf2ef; border-radius: 8px; overflow: hidden; margin: 8px 0 6px; }
+.factor-meter span { height: 100%; display: block; background: #48b99a; border-radius: inherit; }
+.result-factor p { color: #667e7b; font-size: 9px; margin: 0 0 4px; }
+.result-factor > small { display: block; color: #9aa9a5; font-size: 8px; line-height: 1.5; }
+.weather-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+.weather-summary div { background: #f5f9f6; border: 1px solid #edf2ef; border-radius: 6px; padding: 9px; min-width: 0; }
+.weather-summary span, .weather-summary strong { display: block; }
+.weather-summary span { color: #8b9b98; font-size: 8px; margin-bottom: 5px; }
+.weather-summary strong { color: #35565a; font-size: 10px; overflow-wrap: anywhere; }
+.evidence-heading { margin-top: 15px !important; }
+.evidence-item { padding: 9px 0; border-bottom: 1px solid #f0f3f1; }
+.evidence-item strong, .evidence-item span, .evidence-item small { display: block; }
+.evidence-item strong { color: #526b6b; font-size: 9px; }
+.evidence-item span, .evidence-item small { color: #91a19e; font-size: 8px; margin-top: 4px; }
+.evidence-item a { color: #168b72; margin-left: 4px; }
+.no-evidence { background: #f7f9f7; border-radius: 6px; padding: 10px; color: #8a9b97; font-size: 9px; line-height: 1.5; }
+.result-bottom { border-bottom: 0; }
+.recommendation-list, .limitation-list { padding-left: 17px; margin: 0; }
+.recommendation-list li, .limitation-list li { color: #718582; font-size: 9px; line-height: 1.6; margin-bottom: 6px; }
+.result-disclaimer { display: flex; align-items: flex-start; gap: 8px; background: #f5f8f6; border-radius: 6px; padding: 11px; color: #829691; font-size: 8px; line-height: 1.5; }
+.result-disclaimer svg { flex: 0 0 auto; color: #6da58f; }
+@media (max-width: 900px) {
+  .property-form { min-width: 0; }
+  .result-columns { gap: 18px; }
+}
+@media (max-width: 620px) {
+  .form-two-columns, .result-columns { grid-template-columns: 1fr; }
+  .result-card { padding: 14px; }
+  .result-summary { gap: 12px; flex-wrap: wrap; }
+  .result-summary .risk-ring { width: 88px; height: 88px; flex-basis: 88px; }
+  .completeness { margin-left: 0; }
+}
