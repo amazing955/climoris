@@ -64,10 +64,16 @@ USE_TZ = True
 STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+# Restrict browser access to explicitly configured frontend origins.
+# django-cors-headers configuration:
+# https://github.com/adamchainz/django-cors-headers#configuration
 CORS_ALLOWED_ORIGINS = [
     origin.strip() for origin in os.getenv('FRONTEND_ORIGIN', 'http://localhost:5173').split(',') if origin.strip()
 ]
 
+# DRF throttling limits anonymous request rates; it is an abuse-control
+# measure, not a replacement for authentication or infrastructure-level limits.
+# Documentation: https://www.django-rest-framework.org/api-guide/throttling/
 REST_FRAMEWORK = {
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
     'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.AllowAny'],
