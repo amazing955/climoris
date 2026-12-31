@@ -10,7 +10,17 @@ METHODOLOGY_VERSION = "rule-based-0.1"
 
 
 def distance_km(lat1, lon1, lat2, lon2):
-    """Calculate straight-line distance between two WGS84 coordinates."""
+    """
+    Calculate the approximate great-circle distance between two WGS84 points.
+
+    This uses the Haversine formula and treats Earth as a sphere with a
+    mean radius of 6,371 km. It is suitable for proximity screening, but
+    is not an ellipsoidal geodesic or a measure of road/water-flow distance.
+
+    Formula and implementation reference:
+    https://www.movable-type.co.uk/scripts/latlong.html
+    """
+    # Mean Earth radius in kilometres, used by the spherical Haversine model.
     earth_radius_km = 6371.0
     d_lat = radians(lat2 - lat1)
     d_lon = radians(lon2 - lon1)
@@ -29,6 +39,14 @@ def _number(value):
 
 
 def _weather_factor(weather):
+    """
+    Convert selected Open-Meteo forecast fields into a provisional screening
+    factor. The rainfall thresholds and weights below are Climoris heuristics,
+    not thresholds published or validated by Open-Meteo.
+
+    Open-Meteo variable definitions and API documentation:
+    https://open-meteo.com/en/docs
+    """
     hourly = weather.get("hourly", {})
     rainfall_values = [_number(value) for value in hourly.get("precipitation", [])[:24]]
     rainfall_24h = sum(value for value in rainfall_values if value is not None)
@@ -83,6 +101,13 @@ def _weather_factor(weather):
 
 
 def _flood_history_factor(latitude, longitude):
+    """
+    Find verified flood reports within a straight-line 5 km radius.
+
+    Distances are calculated with the Haversine approximation in
+    distance_km(); the radius is a Climoris screening choice, not a
+    hydrological boundary.
+    """
     nearby = []
     for event in FloodEvent.objects.filter(verified=True):
         distance = distance_km(latitude, longitude, event.latitude, event.longitude)
@@ -169,7 +194,14 @@ def _property_factor(property_data):
 
 
 def build_assessment(property_data):
-    """Combine forecast, verified event evidence and property inputs into a screening index."""
+    """
+    Combine forecast, verified event evidence and property inputs into a
+    preliminary rule-based screening index.
+
+    The scoring thresholds and weights are provisional Climoris assumptions.
+    They are not an actuarial model, calibrated flood probability, or
+    externally validated underwriting standard.
+    """
     latitude = float(property_data["latitude"])
     longitude = float(property_data["longitude"])
     weather = get_forecast(latitude, longitude)
