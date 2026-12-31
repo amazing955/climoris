@@ -10,7 +10,15 @@ class WeatherProviderError(APIException):
 
 
 def get_forecast(latitude, longitude):
-    """Fetch forecast-grid data from Open-Meteo for the supplied coordinates."""
+    """
+    Fetch modelled forecast-grid data from Open-Meteo for supplied coordinates.
+
+    API endpoint, parameters, variable definitions and response format:
+    https://open-meteo.com/en/docs
+
+    Returned coordinates identify the provider's forecast grid cell; they
+    should not be described as a street-level weather-station observation.
+    """
     try:
         latitude = float(latitude)
         longitude = float(longitude)
@@ -20,6 +28,8 @@ def get_forecast(latitude, longitude):
     if not -90 <= latitude <= 90 or not -180 <= longitude <= 180:
         raise ValidationError({'coordinates': 'Coordinates are outside valid geographic ranges.'})
 
+    # Request only variables used by the current assessment workflow.
+    # Open-Meteo API documentation: https://open-meteo.com/en/docs
     params = {
         'latitude': latitude,
         'longitude': longitude,
