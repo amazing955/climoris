@@ -82,13 +82,31 @@ class AssessmentApiTests(TestCase):
         self.assertEqual(len(response.data["flood_evidence"]), 1)
         self.assertEqual(response.data["flood_evidence"][0]["title"], "Verified test flood")
 
+    @patch("assessments.services.get_forecast", return_value=MOCK_FORECAST)
+    def test_unverified_flood_event_is_not_used_as_evidence(self, _weather):
+        FloodEvent.objects.create(
+            title="Unverified report",
+            event_date=date(2026, 11, 1),
+            latitude=0.3570,
+            longitude=32.5590,
+            severity="severe",
+            source_name="Unverified source",
+            verified=False,
+        )
+        response = self.client.post("/api/assessments/", self.payload, format="json")
+
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.data["flood_evidence"], [])
+        self.assertTrue(any("unavailable" in item.lower() for item in response.data["limitations"]))
+
     def test_invalid_coordinates_are_rejected(self):
-        payload = {
-            "property": {
-                **self.payload["property"],
-                "latitude": 200,
-            }
-        }
+        payload = {"property": {**self.payload["property"], "latitude": 200}}
+        response = self.client.post("/api/assessments/", payload, format="json")
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(Property.objects.count(), 0)
+
+    def test_zero_floors_are_rejected(self):
+        payload = {"property": {**self.payload["property"], "number_of_floors": 0}}
         response = self.client.post("/api/assessments/", payload, format="json")
         self.assertEqual(response.status_code, 400)
         self.assertEqual(Property.objects.count(), 0)
