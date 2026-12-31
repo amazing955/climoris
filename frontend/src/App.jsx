@@ -112,6 +112,12 @@ export default function App() {
     }));
   }
 
+  // Search place names with the OpenStreetMap Nominatim Search API.
+  // API reference: https://nominatim.org/release-docs/latest/api/Search/
+  // Public-service usage policy (including rate limits and attribution):
+  // https://operations.osmfoundation.org/policies/nominatim/
+  // For production traffic, proxy/cache this through the backend and comply
+  // with the policy rather than sending unrestricted browser requests.
   async function searchLocation(event) {
     event.preventDefault();
     const text = searchText.trim();
@@ -166,6 +172,9 @@ export default function App() {
     setSearchResults([]);
   }
 
+  // Uses the browser Geolocation API. Browsers require user permission and
+  // generally require a secure context (HTTPS) outside localhost.
+  // Reference: https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API
   function locateMe() {
     if (!navigator.geolocation) {
       setNotice("This browser does not support location services.");
@@ -315,7 +324,14 @@ export default function App() {
               </div>}
 
               <div className="map-wrapper">
+                {/* React Leaflet connects Leaflet maps to React components.
+                    Documentation: https://react-leaflet.js.org/docs/start-introduction/ */}
                 <MapContainer center={KAMPALA_CENTER} zoom={13} scrollWheelZoom className="leaflet-map">
+                  {/* OpenStreetMap standard raster tiles. Keep visible attribution
+                      and follow the tile service usage policy; production apps with
+                      significant traffic should use a suitable tile provider.
+                      Policy: https://operations.osmfoundation.org/policies/tiles/
+                      Copyright: https://www.openstreetmap.org/copyright */}
                   <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
                   <MapClickHandler onSelect={selectCoordinates} />
                   <MapFocus latitude={selectedLocation.lat} longitude={selectedLocation.lon} />
